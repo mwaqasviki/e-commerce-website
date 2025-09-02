@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="gymequipmentModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="tbladmin">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="firstname" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="lastname" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="status" Type="Int32" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tblcart">
+    <Key>
+      <PropertyRef Name="cartid" />
+    </Key>
+    <Property Name="cartid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="pid" Type="Int32" Nullable="false" />
+    <Property Name="ptitle" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="pdescription" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="pimage" Type="Binary" MaxLength="Max" FixedLength="false" Nullable="false" />
+    <Property Name="pqty" Type="Int32" Nullable="false" />
+    <Property Name="pprice" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="ptotal" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tblcartitem">
+    <Key>
+      <PropertyRef Name="cartid" />
+    </Key>
+    <Property Name="cartid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="pid" Type="Int32" Nullable="false" />
+    <Property Name="userid" Type="Int32" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tblcategory">
+    <Key>
+      <PropertyRef Name="catid" />
+    </Key>
+    <Property Name="catid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="cattitle" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="catdesc" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="catstatus" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="tblproducts" Relationship="Self.FK_tblproduct_tblcategory" FromRole="tblcategory" ToRole="tblproduct" />
+  </EntityType>
+  <EntityType Name="tblproduct">
+    <Key>
+      <PropertyRef Name="pid" />
+    </Key>
+    <Property Name="pid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ptitle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="pdescription" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="pprice" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="pimage" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="pdiscount" Type="Int32" />
+    <Property Name="pbrand" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="pstatus" Type="Int32" Nullable="false" />
+    <Property Name="catid" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="tblcategory" Relationship="Self.FK_tblproduct_tblcategory" FromRole="tblproduct" ToRole="tblcategory" />
+  </EntityType>
+  <EntityType Name="tbluser">
+    <Key>
+      <PropertyRef Name="customerid" />
+    </Key>
+    <Property Name="customerid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="firstname" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="lastname" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="status" Type="Int32" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_tblproduct_tblcategory">
+    <End Role="tblcategory" Type="Self.tblcategory" Multiplicity="1" />
+    <End Role="tblproduct" Type="Self.tblproduct" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblcategory">
+        <PropertyRef Name="catid" />
+      </Principal>
+      <Dependent Role="tblproduct">
+        <PropertyRef Name="catid" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="gymequipmentEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="tbladmins" EntityType="Self.tbladmin" />
+    <EntitySet Name="tblcarts" EntityType="Self.tblcart" />
+    <EntitySet Name="tblcartitems" EntityType="Self.tblcartitem" />
+    <EntitySet Name="tblcategories" EntityType="Self.tblcategory" />
+    <EntitySet Name="tblproducts" EntityType="Self.tblproduct" />
+    <EntitySet Name="tblusers" EntityType="Self.tbluser" />
+    <AssociationSet Name="FK_tblproduct_tblcategory" Association="Self.FK_tblproduct_tblcategory">
+      <End Role="tblcategory" EntitySet="tblcategories" />
+      <End Role="tblproduct" EntitySet="tblproducts" />
+    </AssociationSet>
+    <FunctionImport Name="deleteadmin">
+      <Parameter Name="adminid" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="deletecategory">
+      <Parameter Name="catid" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="deleteproduct">
+      <Parameter Name="id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="doadminlogin" ReturnType="Collection(gymequipmentModel.doadminlogin_Result)">
+      <Parameter Name="adminemail" Mode="In" Type="String" />
+      <Parameter Name="adminpassword" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="dologin" ReturnType="Collection(gymequipmentModel.dologin_Result)">
+      <Parameter Name="email" Mode="In" Type="String" />
+      <Parameter Name="password" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="getadmins" ReturnType="Collection(gymequipmentModel.getadmins_Result)" />
+    <FunctionImport Name="getcategories" ReturnType="Collection(gymequipmentModel.getcategories_Result)" />
+    <FunctionImport Name="getproducts" ReturnType="Collection(gymequipmentModel.getproducts_Result)" />
+    <FunctionImport Name="selectcategory" ReturnType="Collection(gymequipmentModel.selectcategory_Result)" />
+    <EntitySet Name="tblorderdetails" EntityType="gymequipmentModel.tblorderdetail" />
+    <EntitySet Name="tblordermains" EntityType="gymequipmentModel.tblordermain" />
+    <FunctionImport Name="getcartitems" ReturnType="Collection(gymequipmentModel.getcartitems_Result)">
+      <Parameter Name="uid" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="deletecartitem">
+      <Parameter Name="cartid" Mode="In" Type="Int32" />
+    </FunctionImport>
+  </EntityContainer>
+  <ComplexType Name="doadminlogin_Result">
+    <Property Type="Int32" Name="id" Nullable="false" />
+    <Property Type="String" Name="firstname" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="lastname" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="phone" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="email" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="password" Nullable="false" MaxLength="100" />
+    <Property Type="Int32" Name="status" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="dologin_Result">
+    <Property Type="Int32" Name="customerid" Nullable="false" />
+    <Property Type="String" Name="firstname" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="lastname" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="phone" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="email" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="password" Nullable="false" MaxLength="100" />
+    <Property Type="Int32" Name="status" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="getadmins_Result">
+    <Property Type="Int32" Name="id" Nullable="false" />
+    <Property Type="String" Name="firstname" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="lastname" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="phone" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="email" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="password" Nullable="false" MaxLength="100" />
+    <Property Type="Int32" Name="status" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="getcategories_Result">
+    <Property Type="Int32" Name="catid" Nullable="false" />
+    <Property Type="String" Name="cattitle" Nullable="false" MaxLength="30" />
+    <Property Type="String" Name="catdesc" Nullable="false" MaxLength="200" />
+    <Property Type="Int32" Name="catstatus" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="getproducts_Result">
+    <Property Type="Int32" Name="pid" Nullable="false" />
+    <Property Type="String" Name="ptitle" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="pdescription" Nullable="false" MaxLength="500" />
+    <Property Type="Decimal" Name="pprice" Nullable="false" Precision="19" />
+    <Property Type="String" Name="pimage" Nullable="false" MaxLength="100" />
+    <Property Type="Int32" Name="pdiscount" Nullable="true" />
+    <Property Type="String" Name="pbrand" Nullable="false" MaxLength="50" />
+    <Property Type="Int32" Name="pstatus" Nullable="false" />
+    <Property Type="Int32" Name="catid" Nullable="false" />
+    <Property Type="String" Name="cattitle" Nullable="true" MaxLength="30" />
+  </ComplexType>
+  <ComplexType Name="selectcategory_Result">
+    <Property Type="Int32" Name="catid" Nullable="false" />
+    <Property Type="String" Name="cattitle" Nullable="false" MaxLength="30" />
+    <Property Type="String" Name="catdesc" Nullable="false" MaxLength="200" />
+    <Property Type="Int32" Name="catstatus" Nullable="false" />
+  </ComplexType>
+  <EntityType Name="tblorderdetail">
+    <Key>
+      <PropertyRef Name="orderdetailid" />
+    </Key>
+    <Property Name="orderdetailid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ordermainid" Type="Int32" Nullable="false" />
+    <Property Name="pid" Type="Int32" Nullable="false" />
+    <Property Name="pprice" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+    <Property Name="pqty" Type="Int32" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tblordermain">
+    <Key>
+      <PropertyRef Name="ordermainid" />
+    </Key>
+    <Property Name="ordermainid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="firstname" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="lastname" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="email" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="phone" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="address" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <ComplexType Name="getcartitems_Result">
+    <Property Type="Int32" Name="pid" Nullable="false" />
+    <Property Type="String" Name="ptitle" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="pdescription" Nullable="false" MaxLength="500" />
+    <Property Type="Decimal" Name="pprice" Nullable="false" Precision="19" />
+    <Property Type="String" Name="pimage" Nullable="false" MaxLength="100" />
+    <Property Type="Int32" Name="pdiscount" Nullable="true" />
+    <Property Type="String" Name="pbrand" Nullable="false" MaxLength="50" />
+    <Property Type="Int32" Name="pstatus" Nullable="false" />
+    <Property Type="Int32" Name="catid" Nullable="false" />
+    <Property Type="Int32" Name="userid" Nullable="false" />
+    <Property Type="Int32" Name="cartid" Nullable="false" />
+  </ComplexType>
+</Schema>

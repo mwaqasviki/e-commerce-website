@@ -1,0 +1,198 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="gymequipmentModelStoreContainer" CdmEntityContainer="gymequipmentEntities">
+    <EntitySetMapping Name="tbladmins">
+      <EntityTypeMapping TypeName="gymequipmentModel.tbladmin">
+        <MappingFragment StoreEntitySet="tbladmin">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="firstname" ColumnName="firstname" />
+          <ScalarProperty Name="lastname" ColumnName="lastname" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblcarts">
+      <EntityTypeMapping TypeName="gymequipmentModel.tblcart">
+        <MappingFragment StoreEntitySet="tblcart">
+          <ScalarProperty Name="cartid" ColumnName="cartid" />
+          <ScalarProperty Name="pid" ColumnName="pid" />
+          <ScalarProperty Name="ptitle" ColumnName="ptitle" />
+          <ScalarProperty Name="pdescription" ColumnName="pdescription" />
+          <ScalarProperty Name="pimage" ColumnName="pimage" />
+          <ScalarProperty Name="pqty" ColumnName="pqty" />
+          <ScalarProperty Name="pprice" ColumnName="pprice" />
+          <ScalarProperty Name="ptotal" ColumnName="ptotal" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblcartitems">
+      <EntityTypeMapping TypeName="gymequipmentModel.tblcartitem">
+        <MappingFragment StoreEntitySet="tblcartitem">
+          <ScalarProperty Name="cartid" ColumnName="cartid" />
+          <ScalarProperty Name="pid" ColumnName="pid" />
+          <ScalarProperty Name="userid" ColumnName="userid" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblcategories">
+      <EntityTypeMapping TypeName="gymequipmentModel.tblcategory">
+        <MappingFragment StoreEntitySet="tblcategory">
+          <ScalarProperty Name="catid" ColumnName="catid" />
+          <ScalarProperty Name="cattitle" ColumnName="cattitle" />
+          <ScalarProperty Name="catdesc" ColumnName="catdesc" />
+          <ScalarProperty Name="catstatus" ColumnName="catstatus" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblproducts">
+      <EntityTypeMapping TypeName="gymequipmentModel.tblproduct">
+        <MappingFragment StoreEntitySet="tblproduct">
+          <ScalarProperty Name="pid" ColumnName="pid" />
+          <ScalarProperty Name="ptitle" ColumnName="ptitle" />
+          <ScalarProperty Name="pdescription" ColumnName="pdescription" />
+          <ScalarProperty Name="pprice" ColumnName="pprice" />
+          <ScalarProperty Name="pimage" ColumnName="pimage" />
+          <ScalarProperty Name="pdiscount" ColumnName="pdiscount" />
+          <ScalarProperty Name="pbrand" ColumnName="pbrand" />
+          <ScalarProperty Name="pstatus" ColumnName="pstatus" />
+          <ScalarProperty Name="catid" ColumnName="catid" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblusers">
+      <EntityTypeMapping TypeName="gymequipmentModel.tbluser">
+        <MappingFragment StoreEntitySet="tbluser">
+          <ScalarProperty Name="customerid" ColumnName="customerid" />
+          <ScalarProperty Name="firstname" ColumnName="firstname" />
+          <ScalarProperty Name="lastname" ColumnName="lastname" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="deleteadmin" FunctionName="gymequipmentModel.Store.deleteadmin" />
+    <FunctionImportMapping FunctionImportName="deletecategory" FunctionName="gymequipmentModel.Store.deletecategory" />
+    <FunctionImportMapping FunctionImportName="deleteproduct" FunctionName="gymequipmentModel.Store.deleteproduct" />
+    <FunctionImportMapping FunctionImportName="doadminlogin" FunctionName="gymequipmentModel.Store.doadminlogin">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="gymequipmentModel.doadminlogin_Result">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="firstname" ColumnName="firstname" />
+          <ScalarProperty Name="lastname" ColumnName="lastname" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="dologin" FunctionName="gymequipmentModel.Store.dologin">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="gymequipmentModel.dologin_Result">
+          <ScalarProperty Name="customerid" ColumnName="customerid" />
+          <ScalarProperty Name="firstname" ColumnName="firstname" />
+          <ScalarProperty Name="lastname" ColumnName="lastname" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="getadmins" FunctionName="gymequipmentModel.Store.getadmins">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="gymequipmentModel.getadmins_Result">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="firstname" ColumnName="firstname" />
+          <ScalarProperty Name="lastname" ColumnName="lastname" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="getcategories" FunctionName="gymequipmentModel.Store.getcategories">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="gymequipmentModel.getcategories_Result">
+          <ScalarProperty Name="catid" ColumnName="catid" />
+          <ScalarProperty Name="cattitle" ColumnName="cattitle" />
+          <ScalarProperty Name="catdesc" ColumnName="catdesc" />
+          <ScalarProperty Name="catstatus" ColumnName="catstatus" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="getproducts" FunctionName="gymequipmentModel.Store.getproducts">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="gymequipmentModel.getproducts_Result">
+          <ScalarProperty Name="pid" ColumnName="pid" />
+          <ScalarProperty Name="ptitle" ColumnName="ptitle" />
+          <ScalarProperty Name="pdescription" ColumnName="pdescription" />
+          <ScalarProperty Name="pprice" ColumnName="pprice" />
+          <ScalarProperty Name="pimage" ColumnName="pimage" />
+          <ScalarProperty Name="pdiscount" ColumnName="pdiscount" />
+          <ScalarProperty Name="pbrand" ColumnName="pbrand" />
+          <ScalarProperty Name="pstatus" ColumnName="pstatus" />
+          <ScalarProperty Name="catid" ColumnName="catid" />
+          <ScalarProperty Name="cattitle" ColumnName="cattitle" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="selectcategory" FunctionName="gymequipmentModel.Store.selectcategory">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="gymequipmentModel.selectcategory_Result">
+          <ScalarProperty Name="catid" ColumnName="catid" />
+          <ScalarProperty Name="cattitle" ColumnName="cattitle" />
+          <ScalarProperty Name="catdesc" ColumnName="catdesc" />
+          <ScalarProperty Name="catstatus" ColumnName="catstatus" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="tblorderdetails">
+      <EntityTypeMapping TypeName="gymequipmentModel.tblorderdetail">
+        <MappingFragment StoreEntitySet="tblorderdetail">
+          <ScalarProperty Name="pqty" ColumnName="pqty" />
+          <ScalarProperty Name="pprice" ColumnName="pprice" />
+          <ScalarProperty Name="pid" ColumnName="pid" />
+          <ScalarProperty Name="ordermainid" ColumnName="ordermainid" />
+          <ScalarProperty Name="orderdetailid" ColumnName="orderdetailid" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblordermains">
+      <EntityTypeMapping TypeName="gymequipmentModel.tblordermain">
+        <MappingFragment StoreEntitySet="tblordermain">
+          <ScalarProperty Name="address" ColumnName="address" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="lastname" ColumnName="lastname" />
+          <ScalarProperty Name="firstname" ColumnName="firstname" />
+          <ScalarProperty Name="ordermainid" ColumnName="ordermainid" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="getcartitems" FunctionName="gymequipmentModel.Store.getcartitems">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="gymequipmentModel.getcartitems_Result">
+          <ScalarProperty Name="pid" ColumnName="pid" />
+          <ScalarProperty Name="ptitle" ColumnName="ptitle" />
+          <ScalarProperty Name="pdescription" ColumnName="pdescription" />
+          <ScalarProperty Name="pprice" ColumnName="pprice" />
+          <ScalarProperty Name="pimage" ColumnName="pimage" />
+          <ScalarProperty Name="pdiscount" ColumnName="pdiscount" />
+          <ScalarProperty Name="pbrand" ColumnName="pbrand" />
+          <ScalarProperty Name="pstatus" ColumnName="pstatus" />
+          <ScalarProperty Name="catid" ColumnName="catid" />
+          <ScalarProperty Name="userid" ColumnName="userid" />
+          <ScalarProperty Name="cartid" ColumnName="cartid" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="deletecartitem" FunctionName="gymequipmentModel.Store.deletecartitem" />
+  </EntityContainerMapping>
+</Mapping>
