@@ -16,22 +16,22 @@ Built with ASP.NET Web Forms • SQL Server • Bootstrap
 
 ## 📋 Table of Contents
 
-- [Overview](#overview)
-- [Features](#features)
-- [Technical Specifications](#technical-specifications)
-- [Installation](#installation)
-- [Project Structure](#project-structure)
-- [Database Schema](#database-schema)
-- [Usage Guide](#usage-guide)
-- [API Documentation](#api-documentation)
-- [Deployment](#deployment)
-- [Testing](#testing)
-- [Security](#security)
-- [Maintenance](#maintenance)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
-- [Support](#support)
+- [🎯 Overview](#-overview)
+- [✨ Features](#-features)
+- [🔧 Technical Specifications](#-technical-specifications)
+- [🚀 Installation](#-installation)
+- [📁 Project Structure](#-project-structure)
+- [🗄️ Database Schema](#️-database-schema)
+- [📖 Usage Guide](#-usage-guide)
+- [🎯 API Documentation](#-api-documentation)
+- [📦 Deployment](#-deployment)
+- [🧪 Testing](#-testing)
+- [🔒 Security](#-security)
+- [🔧 Maintenance](#-maintenance)
+- [🔮 Troubleshooting](#-troubleshooting)
+- [🤝 Contributing](#-contributing)
+- [📜 License](#-license)
+- [📞 Support](#-support)
 
 ## 🎯 Overview
 
