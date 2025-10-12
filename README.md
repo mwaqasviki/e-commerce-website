@@ -1,69 +1,53 @@
 # Gym Equipment E-Commerce Platform
 
-<div align="center">
+A comprehensive web-based e-commerce solution for gym equipment sales and management, built with ASP.NET Web Forms, SQL Server, and Bootstrap.
 
-[![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.7.2-blue.svg)](https://dotnet.microsoft.com/download/dotnet-framework/net472)
-[![ASP.NET](https://img.shields.io/badge/ASP.NET-Web%20Forms-purple.svg)](https://docs.microsoft.com/en-us/aspnet/web-forms/)
-[![SQL Server](https://img.shields.io/badge/SQL%20Server-2016+-orange.svg)](https://www.microsoft.com/sql-server)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.0.2-green.svg)](https://getbootstrap.com/)
-[![License](https://img.shields.io/badge/License-Proprietary-red.svg)](#license)
+## Table of Contents
 
-**A comprehensive web-based e-commerce solution for gym equipment sales and management**
+- [Overview](#overview)
+- [Features](#features)
+- [Technical Specifications](#technical-specifications)
+- [Installation](#installation)
+- [Project Structure](#project-structure)
+- [Database Schema](#database-schema)
+- [Usage Guide](#usage-guide)
+- [Security](#security)
+- [Deployment](#deployment)
+- [Testing](#testing)
+- [Maintenance](#maintenance)
+- [Troubleshooting](#troubleshooting)
 
-Built with ASP.NET Web Forms • SQL Server • Bootstrap
-
-</div>
-
-## 📋 Table of Contents
-
-- [🎯 Overview](#-overview)
-- [✨ Features](#-features)
-- [🔧 Technical Specifications](#-technical-specifications)
-- [🚀 Installation](#-installation)
-- [📁 Project Structure](#-project-structure)
-- [🗄️ Database Schema](#️-database-schema)
-- [📖 Usage Guide](#-usage-guide)
-- [🎯 API Documentation](#-api-documentation)
-- [📦 Deployment](#-deployment)
-- [🧪 Testing](#-testing)
-- [🔒 Security](#-security)
-- [🔧 Maintenance](#-maintenance)
-- [🔮 Troubleshooting](#-troubleshooting)
-- [🤝 Contributing](#-contributing)
-- [📜 License](#-license)
-- [📞 Support](#-support)
-
-## 🎯 Overview
+## Overview
 
 This platform provides a complete online shopping experience for gym equipment, featuring a customer-facing storefront and a powerful administrative backend. The system handles product browsing, shopping cart management, order processing, and comprehensive admin controls for inventory and user management.
 
 ### Key Highlights
-- **Full-Featured E-Commerce**: Complete shopping cart and checkout system
-- **Dual Portal Architecture**: Separate customer and admin interfaces
-- **Database-Driven**: Entity Framework with SQL Server backend
-- **Responsive Design**: Mobile-friendly Bootstrap UI
-- **Secure Authentication**: Separate login systems for customers and admins
-- **Real-time Inventory**: Live product availability tracking
+- Full-featured e-commerce with complete shopping cart and checkout system
+- Dual portal architecture with separate customer and admin interfaces
+- Database-driven using Entity Framework with SQL Server backend
+- Responsive design with mobile-friendly Bootstrap UI
+- Secure authentication with separate login systems for customers and admins
+- Real-time inventory tracking
 
-## ✨ Features
+## Features
 
-### 🛒 Customer Features
+### Customer Features
 - **Product Browsing**: Browse gym equipment by categories with detailed product information
 - **Shopping Cart**: Add, update, and remove items with persistent cart functionality
 - **User Authentication**: Secure registration and login system for customers
 - **Order Management**: Streamlined checkout process with order tracking
 - **Responsive Design**: Mobile-friendly interface using Bootstrap 5
 
-### 🔧 Administrative Features
+### Administrative Features
 - **Dashboard**: Overview of system statistics and recent activities
 - **Product Management**: Add, edit, view, and delete products with image uploads
 - **Category Management**: Organize products into categories for better navigation
 - **Admin User Management**: Create and manage administrative accounts
 - **Secure Admin Portal**: Separate authentication system for administrators
 
-## 🔧 Technical Specifications
+## Technical Specifications
 
-### 📋 Prerequisites
+### Prerequisites
 
 | Component | Requirement |
 |-----------|-------------|
@@ -73,7 +57,7 @@ This platform provides a complete online shopping experience for gym equipment, 
 | **Web Server** | IIS Express (development) / IIS (production) |
 | **Browser** | Chrome, Firefox, Safari, Edge (latest versions) |
 
-### 💻 Technology Stack
+### Technology Stack
 
 | Layer | Technology | Version |
 |-------|------------|----------|
@@ -85,7 +69,7 @@ This platform provides a complete online shopping experience for gym equipment, 
 | **Icons** | Font Awesome | 5.15.3 |
 | **Package Manager** | NuGet | Latest |
 
-## 🚀 Installation
+## Installation
 
 ### Step 1: Database Setup
 
@@ -106,10 +90,6 @@ GO
 ### Step 2: Application Setup
 
 ```bash
-# Clone the repository
-git clone [repository-url]
-cd GYM_EQUIPMENT_16
-
 # Restore NuGet packages
 nuget restore
 
@@ -127,10 +107,11 @@ msbuild GYM_EQUIPMENT_16.csproj
    - Go to Build menu → Build Solution
 
 ### Step 3: Configuration
+
 Update the connection string in `Web.config`:
 ```xml
 <connectionStrings>
-  <add name="gymequipmentEntities" 
+  <add name="gymequipmentEntities"
        connectionString="metadata=res://*/Model1.csdl|res://*/Model1.ssdl|res://*/Model1.msl;
        provider=System.Data.SqlClient;
        provider connection string=&quot;data source=YOUR_SERVER;
@@ -138,7 +119,7 @@ Update the connection string in `Web.config`:
        user id=YOUR_USERNAME;
        password=YOUR_PASSWORD;
        MultipleActiveResultSets=True;
-       App=EntityFramework&quot;" 
+       App=EntityFramework&quot;"
        providerName="System.Data.EntityClient" />
 </connectionStrings>
 ```
@@ -156,7 +137,7 @@ Update the connection string in `Web.config`:
 iisexpress /path:C:\path\to\project /port:44315 /clr:v4.0
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 GYM_EQUIPMENT_16/
@@ -179,7 +160,7 @@ GYM_EQUIPMENT_16/
 └── packages.config        # NuGet packages
 ```
 
-## 🗄️ Database Schema
+## Database Schema
 
 ### Core Tables
 
@@ -207,7 +188,7 @@ GYM_EQUIPMENT_16/
 | `deletecategory` | Remove category |
 | `deleteadmin` | Remove admin user |
 
-## 📖 Usage Guide
+## Usage Guide
 
 ### For Customers
 1. Navigate to the home page to browse products
@@ -221,7 +202,7 @@ GYM_EQUIPMENT_16/
 3. Manage products, categories, and users through the dashboard
 4. Upload product images and maintain inventory
 
-## 🔒 Security
+## Security
 
 ### Security Features
 - **Password Protection**: Implement password hashing (BCrypt/PBKDF2 recommended)
@@ -237,43 +218,16 @@ GYM_EQUIPMENT_16/
 - XSS protection through output encoding
 - CSRF token implementation for forms
 
-## 🔮 Troubleshooting
-
-### Common Issues
-
-**📂 Database Connection Errors**
-- Verify SQL Server is running
-- Check connection string accuracy
-- Ensure database exists and user has permissions
-
-**🔨 Build Errors**
-- Restore NuGet packages
-- Check .NET Framework 4.7.2 is installed
-- Verify all project references are intact
-
-**⚠️ Runtime Errors**
-- Check IIS Express is properly configured
-- Verify all required folders exist (especially `/files/` for uploads)
-- Review application logs for detailed error messages
-
-## 🎯 API Documentation
-
-### Available Endpoints
-The application uses ASP.NET Web Forms postback model. For RESTful API integration:
-- Consider implementing Web API controllers
-- Use AJAX handlers in existing ASPX pages
-- Implement JSON serialization for data exchange
-
-## 📦 Deployment
+## Deployment
 
 ### Production Deployment
 
 1. **Pre-deployment Checklist**
-   - [ ] Update connection strings
-   - [ ] Enable custom error pages
-   - [ ] Configure SSL certificate
-   - [ ] Set compilation debug="false"
-   - [ ] Enable output caching
+   - Update connection strings
+   - Enable custom error pages
+   - Configure SSL certificate
+   - Set compilation debug="false"
+   - Enable output caching
 
 2. **IIS Configuration**
    ```xml
@@ -290,7 +244,7 @@ The application uses ASP.NET Web Forms postback model. For RESTful API integrati
    - Configure website binding
    - Set appropriate permissions
 
-## 🧪 Testing
+## Testing
 
 ### Testing Strategy
 
@@ -309,7 +263,7 @@ The application uses ASP.NET Web Forms postback model. For RESTful API integrati
    - Responsive design validation
    - Form validation testing
 
-## 🔧 Maintenance
+## Maintenance
 
 ### Regular Tasks
 - Database backups (daily/weekly)
@@ -327,71 +281,35 @@ The application uses ASP.NET Web Forms postback model. For RESTful API integrati
 - Database index optimization
 - Connection pool tuning
 
-## 🤝 Contributing
+## Troubleshooting
 
-### How to Contribute
+### Common Issues
 
-1. **Fork the Repository**
-   - Create a personal fork of the project
-   - Clone your fork locally
+**Database Connection Errors**
+- Verify SQL Server is running
+- Check connection string accuracy
+- Ensure database exists and user has permissions
 
-2. **Create a Feature Branch**
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
+**Build Errors**
+- Restore NuGet packages
+- Check .NET Framework 4.7.2 is installed
+- Verify all project references are intact
 
-3. **Make Your Changes**
-   - Follow existing code conventions
-   - Write clean, maintainable code
-   - Add comments where necessary
+**Runtime Errors**
+- Check IIS Express is properly configured
+- Verify all required folders exist (especially `/files/` for uploads)
+- Review application logs for detailed error messages
 
-4. **Test Your Changes**
-   - Run all existing tests
-   - Add new tests for new features
-   - Ensure no breaking changes
+**File Upload Issues**
+- Ensure `/files/` directory exists and has write permissions
+- Check maxRequestLength configuration in Web.config
+- Verify file extensions are allowed
 
-5. **Submit a Pull Request**
-   - Push changes to your fork
-   - Create a detailed pull request
-   - Reference any related issues
-
-### Code Standards
-- Follow C# naming conventions
-- Use meaningful variable and method names
-- Keep methods small and focused
-- Document complex logic
-
-## 📜 License
-
-This project is proprietary software. All rights reserved.
-
-© 2024 Gym Equipment E-Commerce Platform. Unauthorized copying, modification, distribution, or use of this software, via any medium, is strictly prohibited without explicit permission.
-
-## 📞 Support
-
-### Getting Help
-
-- **Documentation**: Check this README and code comments
-- **Issues**: Report bugs via the issue tracker
-- **Email**: Contact the development team
-- **FAQ**: Common questions and solutions
-
-### Reporting Issues
-
-When reporting issues, please include:
-- Detailed description of the problem
-- Steps to reproduce
-- Expected vs actual behavior
-- Screenshots if applicable
-- Browser and OS information
-- Any error messages from console
+**Session Timeout**
+- Adjust session timeout value in Web.config
+- Check if session state is enabled
+- Ensure cookies are enabled in browser
 
 ---
 
-<div align="center">
-
-**Built with ❤️ by the Development Team**
-
-[Back to Top](#gym-equipment-e-commerce-platform)
-
-</div>
+**Gym Equipment E-Commerce Platform** - Built with ASP.NET Web Forms
